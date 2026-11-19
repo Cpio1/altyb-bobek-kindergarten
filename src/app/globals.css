@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Тёмная тема полностью отключена: вариант dark: никогда не срабатывает. */
+@custom-variant dark (&:where(.__never-dark, .__never-dark *));
+
+@theme {
+  --font-sans: var(--font-body), "Nunito", system-ui, sans-serif;
+  --font-display: var(--font-body), "Nunito", system-ui, sans-serif;
+  --font-hand: var(--font-hand-face), "Comic Sans MS", cursive;
+
+  --color-milk: #fffbf2;
+  --color-cream: #fff4dc;
+  --color-ink: #2b2d33;
+  --color-ink-soft: #565a66;
+
+  --color-gold-50: #fff8e1;
+  --color-gold-100: #ffefbf;
+  --color-gold-200: #ffe08a;
+  --color-gold-300: #ffd25a;
+  --color-gold-400: #f7b731;
+  --color-gold-500: #e89c0c;
+  --color-gold-700: #8a5a00;
+
+  --color-sky-50: #eef8fd;
+  --color-sky-100: #d9effa;
+  --color-sky-200: #bfe6fa;
+  --color-sky-400: #69b7e8;
+  --color-sky-600: #2f7fb5;
+  --color-sky-800: #1f5479;
+
+  --color-peach-50: #fff3ec;
+  --color-peach-100: #ffe3d4;
+  --color-peach-200: #ffc9b3;
+  --color-peach-400: #ff8a7a;
+  --color-peach-600: #d9573f;
+  --color-peach-800: #8f3322;
+
+  --color-mint-50: #edfaf3;
+  --color-mint-100: #d5f3e4;
+  --color-mint-200: #b2e8cf;
+  --color-mint-400: #5cc8a0;
+  --color-mint-600: #23875f;
+  --color-mint-800: #175a40;
+
+  --color-lilac-100: #ece4ff;
+  --color-lilac-400: #b79cf2;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-wiggle: wiggle 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+:root {
+  color-scheme: light only;
+  --header-h: 60px;
+  --section-y: clamp(2rem, 1.2rem + 3vh, 4.5rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  /* Адаптивные размеры: учитываем и ширину, и высоту экрана */
+  --fs-h1: clamp(1.75rem, min(1.1rem + 3vw, 6.4vh), 3.35rem);
+  --fs-h2: clamp(1.55rem, min(1rem + 2vw, 5vh), 2.55rem);
+  --fs-lead: clamp(0.98rem, 0.92rem + 0.3vw, 1.12rem);
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-milk);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Явная светлая схема для всех системных тем */
+@media (prefers-color-scheme: dark) {
+  :root, html, body { color-scheme: light only; background: var(--color-milk); color: var(--color-ink); }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-milk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+input, button, select, textarea { color-scheme: light; font: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  /* казахские буквы не трансформируем */
+  text-transform: none;
+}
+p { text-wrap: pretty; }
+
+section[id] { scroll-margin-top: var(--header-h); }
+
+:focus-visible {
+  outline: 3px solid var(--color-sky-600);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+::selection { background: var(--color-gold-200); color: var(--color-ink); }
+
+/* Презентационная секция: в пределах экрана (за вычетом шапки), но может расти */
+.screen {
+  min-height: calc(100svh - var(--header-h));
+}
+@supports (height: 100dvh) {
+  .screen { min-height: calc(100dvh - var(--header-h)); }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.h1 { font-size: var(--fs-h1); line-height: 1.08; font-weight: 900; }
+.h2 { font-size: var(--fs-h2); line-height: 1.12; font-weight: 900; }
+.lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--color-ink-soft); }
+
+/* Маркер-подчёркивание под словами */
+.marker {
+  background: linear-gradient(transparent 62%, var(--color-gold-200) 62%, var(--color-gold-200) 92%, transparent 92%);
+  padding-inline: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Бумажная текстура-точки для фонов */
+.paper-dots {
+  background-image: radial-gradient(rgba(43, 45, 51, 0.07) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
