@@ -41,8 +41,9 @@ function AboutMedia() {
           <VideoPlayer src={m.src} poster={m.poster} label={t.hero.videoLabel} />
         )}
       </div>
-      <Kite className="absolute -top-6 -right-1 w-8 rotate-12 text-peach-400" />
-      <Star className="absolute -bottom-2 -left-1 w-6 text-gold-400" />
+      <Kite className="absolute -top-8 -right-2 w-8 rotate-12 text-peach-400" />
+      <Star className="absolute -bottom-4 -left-2 w-6 text-gold-400" />
+      <Sparkle className="absolute -right-3 bottom-[20%] w-4 text-sky-400 max-sm:-right-1" />
     </div>
   );
 }
@@ -67,6 +68,8 @@ export function About() {
     >
       <Dots className="absolute top-8 right-[4%] -z-10 w-14 text-gold-300 max-sm:hidden" />
       <Cloud className="absolute bottom-10 left-[2%] -z-10 w-16 text-white max-md:hidden" />
+      <Cloud className="absolute top-[12%] left-[38%] -z-10 w-10 text-white max-lg:hidden" />
+      <Sparkle className="absolute bottom-[14%] right-[3%] -z-10 w-4 text-gold-400 max-sm:hidden" />
 
       <div
         className={`wrap grid items-center gap-[clamp(1.25rem,4dvh,3rem)] ${

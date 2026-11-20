@@ -9,20 +9,36 @@ import { site } from "@/lib/site";
 import { scrollToSection } from "@/lib/sections";
 import { Cloud, Flower, KindergartenScene, Rainbow, Sparkle, Squiggle, Star, Sun } from "./decor/Shapes";
 
+// Для настоящей фотографии — мягкий «скруглённый квадрат», чтобы не срезать детей по краям;
+// для иллюстрации остаётся прежняя «капля».
+const photoShape = "rounded-[30px_40px_32px_44px] sm:rounded-[44px_60px_46px_64px]";
+const blobShape = "rounded-[44%_56%_46%_54%/52%_48%_52%_48%]";
+
 function HeroVisual() {
   const { t } = useI18n();
+  const hasPhoto = Boolean(media.hero);
   return (
     <div className="relative mx-auto w-full max-w-[min(100%,560px)] lg:max-w-none">
       {/* декоративная подложка-«солнечная» волна */}
       <div
         aria-hidden
-        className="absolute -inset-2 rotate-[-3deg] rounded-[46%_54%_42%_58%/55%_45%_55%_45%] bg-gold-300 sm:-inset-3"
+        className={`absolute rotate-[-3deg] bg-gold-300 ${
+          hasPhoto ? `-inset-1.5 sm:-inset-2.5 ${photoShape}` : `-inset-2 rounded-[46%_54%_42%_58%/55%_45%_55%_45%] sm:-inset-3`
+        }`}
       />
       <div
         aria-hidden
-        className="absolute -inset-1 translate-x-2 translate-y-2 rotate-[2deg] rounded-[54%_46%_58%_42%/45%_55%_45%_55%] border-[2.5px] border-dashed border-ink/25"
+        className={`absolute -inset-1 translate-x-2 translate-y-2 rotate-[2deg] border-[2.5px] border-dashed border-ink/25 ${
+          hasPhoto ? photoShape : "rounded-[54%_46%_58%_42%/45%_55%_45%_55%]"
+        }`}
       />
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[44%_56%_46%_54%/52%_48%_52%_48%] bg-sky-100 shadow-[0_24px_50px_-28px_rgba(43,45,51,.55)] max-lg:h-[clamp(96px,24dvh,340px)] max-lg:w-full max-lg:aspect-auto">
+      <div
+        className={`relative aspect-[4/3] overflow-hidden bg-sky-100 shadow-[0_24px_50px_-28px_rgba(43,45,51,.55)] ${
+          hasPhoto
+            ? `${photoShape} max-lg:h-[clamp(140px,26dvh,340px)] max-lg:w-full max-lg:aspect-auto`
+            : `${blobShape} max-lg:h-[clamp(96px,24dvh,340px)] max-lg:w-full max-lg:aspect-auto`
+        }`}
+      >
         {media.hero ? (
           <Image
             src={media.hero.src}
@@ -32,23 +48,25 @@ function HeroVisual() {
             sizes="(min-width: 1024px) 560px, 92vw"
             quality={80}
             className="object-cover"
-            style={{ objectPosition: "50% 40%" }}
+            style={{ objectPosition: "50% 48%" }}
           />
         ) : (
           <KindergartenScene className="absolute inset-0 size-full" title={t.hero.illustrationAlt} />
         )}
       </div>
 
-      {/* маленькие фигурки вокруг фото */}
-      <Sun className="absolute -top-5 -right-2 w-12 animate-spin-slow text-gold-400 sm:w-16 lg:-top-7 lg:-right-4" />
-      <Cloud className="absolute top-[14%] -left-5 w-14 animate-drift text-white drop-shadow-[0_4px_6px_rgba(105,183,232,.35)] sm:w-20" />
-      <Rainbow className="absolute -bottom-4 -left-3 w-14 sm:w-20" />
-      <Star className="absolute -right-1 bottom-[18%] w-5 animate-float text-peach-400" />
-      <Sparkle className="absolute top-[4%] left-[24%] w-4 text-sky-400" />
-      <Flower className="absolute right-[18%] -bottom-3 w-7 animate-wiggle text-mint-400" />
+      {/* маленькие фигурки вокруг фото — за краем, чтобы не закрывать детей */}
+      <Sun className="absolute -top-6 -right-3 w-11 animate-spin-slow text-gold-400 sm:w-14 lg:-top-9 lg:-right-6" />
+      <Cloud className="absolute -top-5 left-[8%] w-12 animate-drift text-white drop-shadow-[0_4px_6px_rgba(105,183,232,.35)] sm:-top-7 sm:w-16" />
+      <Cloud className="absolute top-[40%] -left-12 hidden w-10 text-white drop-shadow-[0_4px_6px_rgba(105,183,232,.35)] lg:block" />
+      <Rainbow className="absolute -bottom-6 -left-4 w-11 sm:-left-6 sm:w-14" />
+      <Star className="absolute top-[22%] -right-4 w-4 animate-float text-peach-400 sm:-right-6 sm:w-5" />
+      <Star className="absolute -bottom-6 left-[22%] hidden w-3.5 text-sky-400 sm:block" />
+      <Sparkle className="absolute -top-4 left-[42%] w-3.5 text-sky-400 sm:-top-6 sm:w-4" />
+      <Flower className="absolute right-[8%] -bottom-6 w-6 animate-wiggle text-mint-400 sm:w-7" />
 
       {/* стикер с режимом работы */}
-      <div className="absolute -bottom-3 right-[30%] hidden rotate-[-4deg] items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-sm font-extrabold shadow-[0_8px_20px_-10px_rgba(43,45,51,.5)] sm:flex lg:-bottom-4">
+      <div className="absolute -bottom-4 right-[24%] hidden rotate-[-4deg] items-center gap-1.5 rounded-2xl bg-white px-3 py-2 text-sm font-extrabold shadow-[0_8px_20px_-10px_rgba(43,45,51,.5)] sm:flex lg:-bottom-5">
         <Clock className="size-4 text-sky-600" aria-hidden />
         {site.hours}
       </div>
@@ -141,7 +159,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="order-1 px-3 pt-3 sm:px-10 md:px-24 lg:order-2 lg:px-4"
+          className="order-1 px-5 pt-5 pb-3 sm:px-12 md:px-24 lg:order-2 lg:px-8 lg:py-6"
         >
           <HeroVisual />
         </motion.div>

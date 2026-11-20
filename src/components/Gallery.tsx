@@ -185,6 +185,11 @@ export function Gallery() {
     <section id="gallery" aria-labelledby="gallery-title" className="relative isolate overflow-x-clip bg-sky-50 py-[var(--section-y)]">
       <Cloud className="absolute top-6 right-[8%] -z-10 w-16 text-white" />
       <Rainbow className="absolute bottom-6 left-[3%] -z-10 w-14 opacity-80 max-md:hidden" />
+      {/* мелкие фигурки только на фоне — фотографии всегда поверх них */}
+      <Sparkle className="absolute top-[4.5rem] right-[24%] -z-10 w-4 text-sky-400 max-sm:hidden" />
+      <Star className="absolute top-10 left-[46%] -z-10 w-3.5 text-peach-400" />
+      <Cloud className="absolute bottom-[18%] right-[1.5%] -z-10 w-12 text-white max-xl:hidden" />
+      <Heart className="absolute top-[40%] left-[1.5%] -z-10 w-3.5 text-peach-200 max-xl:hidden" />
 
       <div className="wrap">
         <SectionHeading
@@ -281,14 +286,15 @@ function MobileStrip({ onOpen }: { onOpen: (i: number) => void }) {
       <ul
         ref={ref}
         aria-label={t.gallery.swipe}
-        className="no-scrollbar -mx-[var(--gutter)] flex items-center snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2"
+        className="no-scrollbar -mx-[var(--gutter)] flex items-start snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2 [--strip-h:min(calc((100vw-2*var(--gutter)-24px)*0.75),46dvh,360px)]"
       >
+        {/* единая высота ленты: горизонтальные и вертикальные фото без пустых полей, пропорции сохраняются */}
         {photos.map((p, i) => (
           <li
             key={p.src}
             data-i={i}
             className="shrink-0 snap-start"
-            style={{ width: `min(calc(100vw - 2 * var(--gutter) - 24px), calc(min(52dvh, 420px) * ${p.width / p.height}))` }}
+            style={{ width: `calc(var(--strip-h) * ${(p.width / p.height).toFixed(4)})` }}
           >
             <Thumb p={p} i={i} onOpen={onOpen} sizes="88vw" />
           </li>

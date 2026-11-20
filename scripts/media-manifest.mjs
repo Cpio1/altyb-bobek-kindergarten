@@ -1,9 +1,11 @@
 // Сканирует папку public и записывает найденные медиафайлы в src/generated/media.json.
 // Запускается автоматически перед `npm run dev` и `npm run build`.
 //
-//   Главный экран   — main-page.(png|jpg|jpeg|webp|avif) в public/ или public/hero/
-//   «Біз туралы»    — main-page2: фото (png|jpg|webp) ИЛИ видео (mp4|webm|mov) в public/ или public/hero/
+//   Главный экран   — main-page.(png|jpg|jpeg|webp|avif) в public/, public/hero/ или public/gallery/
+//   «Біз туралы»    — main-page2: фото (png|jpg|webp) ИЛИ видео (mp4|webm|mov) в public/, public/hero/ или public/gallery/
 //                     постер для видео (необязательно): main-page2-poster.(jpg|png|webp)
+//                     если main-page2 нет — берётся фото ABOUT_FALLBACK из галереи
+//                     (или первое горизонтальное фото галереи)
 //   Логотип         — logo.(png|webp|svg) в public/ (PNG с прозрачным фоном)
 //   Галерея         — все изображения из public/gallery/ (в алфавитном порядке)
 //   Питание         — public/food/breakfast.*, lunch.*, snack.*, fourth.*
@@ -16,6 +18,9 @@ const pub = path.join(root, "public");
 const IMAGE = /\.(jpe?g|png|webp|avif)$/i;
 const VIDEO = /\.(mp4|webm|mov)$/i;
 const DOC = /\.(pdf|docx?|xlsx?|jpe?g|png|webp)$/i;
+const MAIN_DIRS = ["", "hero", "gallery"];
+// Фото для «О нас», пока нет main-page2: занятия на летней площадке с видом на территорию сада.
+const ABOUT_FALLBACK = "image7.jpeg";
 
 /** Размеры JPEG / PNG / WebP без сторонних зависимостей (с учётом EXIF-поворота). */
 function imageSize(buf) {
@@ -109,15 +114,10 @@ async function findFile(dirs, re) {
   return null;
 }
 
-const hero = await findImage(["", "hero"], /^main-page\.[a-z]+$/i);
-const poster = await findImage(["", "hero"], /^main-page2-poster\.[a-z]+$/i);
-const videoSrc = await findFile(["", "hero"], /^main-page2\.(mp4|webm|mov)$/i);
-const aboutImage = await findImage(["", "hero"], /^main-page2\.[a-z]+$/i);
-const about = videoSrc
-  ? { type: "video", src: videoSrc, poster: poster?.src ?? null }
-  : aboutImage
-    ? { type: "image", ...aboutImage }
-    : null;
+const hero = await findImage(MAIN_DIRS, /^main-page\.[a-z]+$/i);
+const poster = await findImage(MAIN_DIRS, /^main-page2-poster\.[a-z]+$/i);
+const videoSrc = await findFile(MAIN_DIRS, /^main-page2\.(mp4|webm|mov)$/i);
+const aboutImage = await findImage(MAIN_DIRS, /^main-page2\.[a-z]+$/i);
 
 let logo = await findImage([""], /^logo\.(png|webp)$/i);
 if (!logo) {
@@ -132,6 +132,18 @@ for (const name of await files("gallery")) {
   if (img) gallery.push(img);
 }
 gallery.sort(byName);
+
+const aboutFallback =
+  gallery.find((g) => g.name.toLowerCase() === ABOUT_FALLBACK.toLowerCase()) ??
+  gallery.find((g) => g.width > g.height) ??
+  null;
+const about = videoSrc
+  ? { type: "video", src: videoSrc, poster: poster?.src ?? null }
+  : aboutImage
+    ? { type: "image", ...aboutImage }
+    : aboutFallback
+      ? { type: "image", ...aboutFallback }
+      : null;
 
 const food = {};
 for (const key of ["breakfast", "lunch", "snack", "fourth"]) {
