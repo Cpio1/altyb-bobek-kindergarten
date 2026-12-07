@@ -10,11 +10,23 @@ import { media } from "@/lib/media";
  *
  * Не добавляйте сюда документы, которых нет на самом деле.
  */
-export type LinkedDocument = { title: { ru: string; kz: string }; url: string };
+export type LinkedDocument = {
+  title: { ru: string; kz: string };
+  url: string;
+  /** Ссылка ведёт на папку (а не на отдельный файл): показываем только «Просмотреть». */
+  folder?: boolean;
+};
 
-export const linkedDocuments: LinkedDocument[] = [];
+export const linkedDocuments: LinkedDocument[] = [
+  {
+    // Публичная папка в Облаке Mail.ru «Документы (Алтын Бобек)»
+    title: { ru: "Документы детского сада", kz: "Балабақша құжаттары" },
+    url: "https://cloud.mail.ru/public/RYLp/rSLuTyJMS",
+    folder: true,
+  },
+];
 
-export type DocKind = "pdf" | "drive" | "word" | "excel" | "image" | "file";
+export type DocKind = "pdf" | "drive" | "word" | "excel" | "image" | "file" | "folder";
 
 export type SiteDocument = {
   id: string;
@@ -39,6 +51,9 @@ function kindOf(name: string): DocKind {
 }
 
 function fromLink(doc: LinkedDocument, i: number): SiteDocument {
+  if (doc.folder) {
+    return { id: `link-${i}`, title: doc.title, kind: "folder", viewUrl: doc.url, downloadUrl: null };
+  }
   const isDrive = /drive\.google\.com|docs\.google\.com/.test(doc.url);
   if (isDrive) {
     const id = driveId(doc.url);

@@ -129,6 +129,7 @@ export const kz: Dictionary = {
       excel: "Excel кестесі",
       image: "Сурет",
       file: "Файл",
+      folder: "Қалта · Облако Mail.ru",
     },
     sizeUnits: { kb: "КБ", mb: "МБ" },
   },

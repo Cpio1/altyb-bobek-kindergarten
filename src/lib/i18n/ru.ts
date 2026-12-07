@@ -127,6 +127,7 @@ export const ru = {
       excel: "Таблица Excel",
       image: "Изображение",
       file: "Файл",
+      folder: "Папка · Облако Mail.ru",
     },
     sizeUnits: { kb: "КБ", mb: "МБ" },
   },

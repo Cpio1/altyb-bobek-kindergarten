@@ -13,6 +13,7 @@ const kindIcon: Record<DocKind, typeof FileText> = {
   excel: Sheet,
   image: ImageIcon,
   file: FileText,
+  folder: FolderOpen,
 };
 const tones = ["bg-sky-100 text-sky-800", "bg-peach-100 text-peach-800", "bg-mint-100 text-mint-800", "bg-gold-100 text-gold-700"];
 
