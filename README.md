@@ -5,7 +5,8 @@ Next.js (App Router) + TypeScript + Tailwind CSS v4 + Lucide + Motion. Двуя�
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production-сборка (готово к Vercel)
+npm run build    # статическая сборка в out/
+npm start        # локальный просмотр out/
 ```
 
 ## Куда класть файлы (подключаются автоматически при dev/build)
@@ -27,3 +28,9 @@ npm run build    # production-сборка (готово к Vercel)
 - `src/lib/documents.ts` — ссылки Google Drive / внешние PDF с названиями на двух языках.
 - `src/lib/extra.ts` — дополнительные занятия (секция и пункт меню появятся автоматически).
 - Тексты: `src/lib/i18n/kz.ts` и `src/lib/i18n/ru.ts` (типизированный словарь — TypeScript не даст пропустить перевод).
+
+## Деплой (Hoster.kz)
+
+Каждый push в `main` запускает `.github/workflows/deploy.yml`: сборка → проверка `out/` → публикация содержимого `out/` в ветку `hoster`. Оттуда файлы забирает Plesk Git в `/httpdocs`.
+
+Ветку `hoster` вручную не редактируйте: она полностью перезаписывается при каждой сборке. Правки вносите только в `main`.

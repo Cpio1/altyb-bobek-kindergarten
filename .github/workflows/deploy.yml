@@ -1,0 +1,64 @@
+# Сборка сайта и публикация содержимого out/ в ветку hoster.
+# Из ветки hoster файлы забирает Plesk Git (Hoster.kz) в /httpdocs.
+name: Deploy to hoster branch
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-hoster
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Verify static export
+        run: |
+          test -s out/index.html || { echo "::error::out/index.html не найден"; exit 1; }
+          test -d out/_next || { echo "::error::out/_next не найден"; exit 1; }
+
+      - name: Publish out/ to hoster
+        env:
+          BRANCH: hoster
+        run: |
+          set -euo pipefail
+          find out -name .gitkeep -delete
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Отдельный индекс: в коммит попадает только содержимое out/, без исходников.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/hoster.index"
+          (cd out && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add --all .)
+          tree=$(git write-tree)
+
+          # Новый коммит поверх предыдущего, без force-push, чтобы Plesk мог обновляться обычным pull.
+          parent=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          if [ -n "$parent" ]; then
+            git fetch --depth=1 origin "$parent"
+            if [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then
+              echo "Изменений нет, публикация не требуется."
+              exit 0
+            fi
+          fi
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Deploy $GITHUB_SHA")
+          git push origin "$commit:refs/heads/$BRANCH"

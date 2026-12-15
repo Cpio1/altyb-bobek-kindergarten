@@ -2,13 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [70, 80],
-    deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
-    imageSizes: [96, 160, 256, 320, 420],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
-  },
+  // Статический экспорт в out/: на Hoster.kz сайт отдаётся как обычные файлы, без Node.js.
+  output: "export",
+  // Оптимизация next/image требует сервера, поэтому отдаём исходные фото.
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

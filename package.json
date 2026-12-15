@@ -7,7 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/media-manifest.mjs",
     "build": "next build",
-    "start": "next start",
+    "start": "npx serve out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
