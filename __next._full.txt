@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1vfugbpddzshy.js"
+3:"LanguageProvider"
+4:I[62106,["$2"],"$3"]
+5:I[39756,["$2"],"default"]
+6:I[37457,["$2"],"default"]
+8:"/_next/static/chunks/2695z5gnzmvff.js"
+9:I[2971,["$2","$8"],"Header"]
+a:I[32177,["$2","$8"],"Hero"]
+b:I[55786,["$2","$8"],"About"]
+c:I[4418,["$2","$8"],"Groups"]
+d:I[98003,["$2","$8"],"Nutrition"]
+e:I[2465,["$2","$8"],"ExtraClasses"]
+f:I[13597,["$2","$8"],"Gallery"]
+10:I[55684,["$2","$8"],"Documents"]
+11:I[42752,["$2","$8"],"Contacts"]
+12:I[13642,["$2","$8"],"Footer"]
+13:I[97367,["$2"],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2"],"$16"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+1c:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/283ps1qhhkn3r.css","style"]
+:HL["/_next/static/media/0bd866694792eeb1-s.p.2rv_b6cm3-gtx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/10e5db483fb7b6ef-s.p.2c8-7nzo1jf9r.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/29e2a75af8e45044-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/3679aa72a9b9035f-s.p.0h6ig86gwutp4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/e27b85d01cb4b1af-s.p.1zkvd_innyig_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/fdb22df95c69d750-s.p.43yn3v1dnm71_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","$L9",null,{}],["$","main",null,{"id":"main","children":[["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{}]]}],["$","$L12",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/2695z5gnzmvff.js","async":true,"nonce":"$undefined"}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/283ps1qhhkn3r.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1vfugbpddzshy.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"kk","className":"aj2srW_variable hcED8q_variable","style":{"colorScheme":"light"},"children":[["$","head",null,{"children":[["$","meta",null,{"name":"color-scheme","content":"only light"}],["$","meta",null,{"name":"supported-color-schemes","content":"light"}]]}],["$","body",null,{"children":["$","$L4",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1c",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/283ps1qhhkn3r.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"terFe17s5i66XBwTEOYq_"}
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fffbf2"}],["$","meta","3",{"name":"color-scheme","content":"only light"}]]
+1d:I[27201,["$2"],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"Алтын-Бөбек — Қарасай ауылындағы бөбекжай-балабақша"}],["$","meta","1",{"name":"description","content":"«Алтын-Бөбек» бөбекжай-балабақшасы: 6 топ, 3–5 жастағы балалар, төрт мезгіл тамақтану, жұмыс уақыты 07:30–18:00. Қарасай ауылы, Жібек жолы көшесі, 4. Ясли-детский сад «Алтын-Бобек»: 6 групп, дети 3–5 лет. Тел.: +7 701 487 45 08."}],["$","meta","2",{"name":"application-name","content":"Алтын-Бөбек"}],["$","meta","3",{"name":"format-detection","content":"telephone=no"}],["$","meta","4",{"property":"og:title","content":"Алтын-Бөбек — Қарасай ауылындағы бөбекжай-балабақша"}],["$","meta","5",{"property":"og:description","content":"«Алтын-Бөбек» бөбекжай-балабақшасы: 6 топ, 3–5 жастағы балалар, төрт мезгіл тамақтану, жұмыс уақыты 07:30–18:00. Қарасай ауылы, Жібек жолы көшесі, 4. Ясли-детский сад «Алтын-Бобек»: 6 групп, дети 3–5 лет. Тел.: +7 701 487 45 08."}],["$","meta","6",{"property":"og:locale","content":"kk_KZ"}],["$","meta","7",{"property":"og:locale:alternate","content":"ru_RU"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"Алтын-Бөбек — Қарасай ауылындағы бөбекжай-балабақша"}],["$","meta","11",{"name":"twitter:description","content":"«Алтын-Бөбек» бөбекжай-балабақшасы: 6 топ, 3–5 жастағы балалар, төрт мезгіл тамақтану, жұмыс уақыты 07:30–18:00. Қарасай ауылы, Жібек жолы көшесі, 4. Ясли-детский сад «Алтын-Бобек»: 6 групп, дети 3–5 лет. Тел.: +7 701 487 45 08."}],["$","link","12",{"rel":"icon","href":"/icon.svg?icon.3m--or4zqha_7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","13",{}]]
