@@ -9,6 +9,7 @@ export const navSections: SectionId[] = [
   "food",
   ...(extraClasses.length ? (["extra"] as const) : []),
   "gallery",
+  "parents",
   "documents",
   "contacts",
 ];

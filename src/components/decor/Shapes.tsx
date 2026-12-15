@@ -246,3 +246,75 @@ export function KindergartenScene({ className, title }: P & { title: string }) {
     </svg>
   );
 }
+
+/* ——— Иллюстрации раздела «Родителям» ——— */
+
+/** Три растения: каждое раскрывается в своём темпе. */
+export function Daisy({ className }: P) {
+  return (
+    <svg {...base} viewBox="0 0 64 88" className={className}>
+      <path d="M32 88V40" stroke="#23875F" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M32 74c-4-11-13-13-20-11 3 9 11 13 20 11ZM32 66c3-10 11-12 18-11-2 8-9 13-18 11Z" fill="#5CC8A0" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
+        <ellipse key={r} cx="32" cy="13" rx="6.5" ry="10" fill="#FFD25A" transform={`rotate(${r} 32 27)`} />
+      ))}
+      <circle cx="32" cy="27" r="10" fill="#FFF4DC" />
+      <circle cx="28.5" cy="26" r="1.4" fill="#3A2A05" />
+      <circle cx="35.5" cy="26" r="1.4" fill="#3A2A05" />
+      <path d="M28.5 30c2 2 5 2 7 0" stroke="#3A2A05" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
+export function Tulip({ className }: P) {
+  return (
+    <svg {...base} viewBox="0 0 64 88" className={className}>
+      <path d="M32 88V44" stroke="#23875F" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M32 84C18 80 14 66 15 55c10 5 17 15 17 29ZM32 84c12-3 17-14 17-24-9 3-16 12-17 24Z" fill="#5CC8A0" />
+      <path d="M16 20c6 1 9 4 11 8 1-6 3-10 5-13 2 3 4 7 5 13 2-4 5-7 11-8 1 16-4 28-16 28S15 36 16 20Z" fill="#FF8A7A" />
+      <circle cx="28" cy="35" r="1.4" fill="#3A2A05" />
+      <circle cx="36" cy="35" r="1.4" fill="#3A2A05" />
+      <path d="M29 39c2 1.6 4 1.6 6 0" stroke="#3A2A05" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
+export function Sprout({ className }: P) {
+  return (
+    <svg {...base} viewBox="0 0 64 88" className={className}>
+      <path d="M32 88c0-12-1-20 0-30" stroke="#23875F" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M32 60C30 44 18 38 5 40c2 15 13 23 27 20Z" fill="#5CC8A0" />
+      <path d="M32 60c1-14 12-21 26-20-1 14-12 22-26 20Z" fill="#B2E8CF" stroke="#5CC8A0" strokeWidth="2" />
+      <circle cx="16" cy="48" r="1.4" fill="#3A2A05" />
+      <circle cx="24" cy="50" r="1.4" fill="#3A2A05" />
+      <path d="M17 53c1.5 2 4 2.3 5 1" stroke="#3A2A05" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
+/** Домик с мишкой в окне: любимые вещи ждут дома. */
+export function TeddyHouse({ className }: P) {
+  return (
+    <svg {...base} viewBox="0 0 240 240" className={className}>
+      <path d="M28 222C2 196 8 150 30 128 40 70 92 34 138 44c50 6 84 46 80 92 18 28 14 66-8 86Z" fill="#FFFFFF" />
+      <path d="M14 222c40-14 70-14 106-5s74 8 108-5v12a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12Z" fill="#B2E8CF" />
+      <path d="M160 62h18v34h-18Z" fill="#FFC9B3" stroke="#2B2D33" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M56 108h128v102a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8Z" fill="#FFF4DC" stroke="#2B2D33" strokeWidth="3" />
+      <path d="M40 116c-4-4-3-8 1-11l70-54a15 15 0 0 1 18 0l70 54c4 3 5 7 1 11-3 3-7 4-11 4H51c-4 0-8-1-11-4Z" fill="#FF8A7A" stroke="#2B2D33" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M120 94s-13-8-13-16a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 8-13 16-13 16Z" fill="#FFF4DC" />
+      <path d="M82 196v-28a38 38 0 0 1 76 0v28Z" fill="#BFE6FA" stroke="#2B2D33" strokeWidth="3" strokeLinejoin="round" />
+      <g stroke="#2B2D33" strokeWidth="2.5">
+        <circle cx="103" cy="153" r="8" fill="#D9A066" />
+        <circle cx="137" cy="153" r="8" fill="#D9A066" />
+        <path d="M96 195c0-13 10-20 24-20s24 7 24 20Z" fill="#D9A066" />
+        <circle cx="120" cy="166" r="21" fill="#D9A066" />
+      </g>
+      <ellipse cx="120" cy="172" rx="9" ry="7" fill="#FFF4DC" />
+      <circle cx="112" cy="162" r="2" fill="#2B2D33" />
+      <circle cx="128" cy="162" r="2" fill="#2B2D33" />
+      <path d="M117.5 169h5l-2.5 3Z" fill="#2B2D33" />
+      <path d="M116 174c2 2 6 2 8 0" stroke="#2B2D33" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      <path d="M74 197h92" stroke="#2B2D33" strokeWidth="7" strokeLinecap="round" />
+    </svg>
+  );
+}

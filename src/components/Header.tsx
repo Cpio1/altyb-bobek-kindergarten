@@ -13,6 +13,7 @@ const dotTone: Record<SectionId, string> = {
   food: "bg-peach-400",
   extra: "bg-lilac-400",
   gallery: "bg-gold-400",
+  parents: "bg-peach-600",
   documents: "bg-sky-600",
   contacts: "bg-mint-600",
 };
@@ -125,7 +126,7 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const close = () => mq.matches && setOpen(false);
     mq.addEventListener("change", close);
     return () => mq.removeEventListener("change", close);
@@ -151,20 +152,20 @@ export function Header() {
       >
         {t.common.skip}
       </a>
-      <div className="wrap flex h-full items-center justify-between gap-4">
+      <div className="wrap flex h-full items-center justify-between gap-4 2xl:max-w-[1340px]!">
         <a href="#top" onClick={(e) => go(e, "top")} aria-label={t.common.toHome} className="rounded-2xl">
           <Logo />
         </a>
 
-        <nav aria-label={t.common.menu} className="hidden lg:block">
-          <ul className="flex items-center gap-0.5 xl:gap-1">
+        <nav aria-label={t.common.menu} className="hidden xl:block">
+          <ul className="flex items-center gap-0.5">
             {navSections.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   onClick={(e) => go(e, id)}
                   aria-current={active === id ? "true" : undefined}
-                  className={`group relative flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[0.94rem] font-bold whitespace-nowrap transition-colors xl:px-3 ${
+                  className={`group relative flex items-center gap-1.5 rounded-full px-2 py-2 text-[0.9rem] font-bold whitespace-nowrap transition-colors ${
                     active === id ? "bg-white text-ink shadow-sm" : "text-ink-soft hover:bg-white/70 hover:text-ink"
                   }`}
                 >
@@ -199,7 +200,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.common.closeMenu : t.common.menu}
-            className="grid size-11 place-items-center rounded-2xl bg-ink text-white lg:hidden"
+            className="grid size-11 place-items-center rounded-2xl bg-ink text-white xl:hidden"
           >
             {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           </button>
@@ -212,7 +213,7 @@ export function Header() {
         id="mobile-menu"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 overflow-y-auto overscroll-contain bg-milk lg:hidden"
+        className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 overflow-y-auto overscroll-contain bg-milk xl:hidden"
       >
         <div className="relative flex min-h-full flex-col px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <Cloud className="pointer-events-none absolute top-4 right-6 w-14 text-sky-100" />
